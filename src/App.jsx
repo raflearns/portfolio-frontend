@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Mail, ChevronDown, FileDown, Maximize2, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './components/BrandIcons';
@@ -18,6 +18,67 @@ const navLinks = [
 const wrap = 'mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-12';
 
 /* ---------- Small building blocks ---------- */
+
+const heroTaglines = [
+  'Aspiring penetration tester and cybersecurity engineer.',
+  'Cybersecurity & Network Defense.',
+  'CTF Competitor @ Team Sudo RFAM.',
+  'Building Practical Security Solutions.',
+];
+
+function TypingTagline({ phrases }) {
+  const reduce = useReducedMotion();
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(phrases[0].length);
+  const [deleting, setDeleting] = useState(false);
+
+  useEffect(() => {
+    if (reduce) return;
+    const current = phrases[phraseIndex];
+
+    if (!deleting && charCount === current.length) {
+      const pause = setTimeout(() => setDeleting(true), 1800);
+      return () => clearTimeout(pause);
+    }
+
+    if (deleting && charCount === 0) {
+      const next = setTimeout(() => {
+        setDeleting(false);
+        setPhraseIndex((i) => (i + 1) % phrases.length);
+      }, 250);
+      return () => clearTimeout(next);
+    }
+
+    const speed = deleting ? 26 : 48;
+    const timer = setTimeout(() => {
+      setCharCount((c) => c + (deleting ? -1 : 1));
+    }, speed);
+    return () => clearTimeout(timer);
+  }, [charCount, deleting, phraseIndex, phrases, reduce]);
+
+  if (reduce) {
+    return (
+      <p className="heading max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15]">
+        {phrases[0]}
+      </p>
+    );
+  }
+
+  const displayed = phrases[phraseIndex].slice(0, charCount);
+
+  return (
+    <p
+      className="heading min-h-[2.4em] max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15]"
+      aria-label={phrases[0]}
+    >
+      {displayed}
+      <span
+        aria-hidden="true"
+        className="ml-0.5 inline-block h-[0.95em] w-[3px] translate-y-[0.08em] bg-[var(--red)] animate-pulse"
+      />
+    </p>
+  );
+}
 
 function RedactLine({ children, delay }) {
   const reduce = useReducedMotion();
@@ -167,9 +228,7 @@ export default function App() {
 
           <div className="mt-12 grid lg:mt-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="heading max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15]">
-                Aspiring penetration tester and cybersecurity engineer.
-              </p>
+              <TypingTagline phrases={heroTaglines} />
               <p className="mt-5 max-w-[54ch] text-lg">
                 IT student at the University of Makati, majoring in Information Network Security. I learn by breaking
                 things in capture-the-flag competitions and back it up with Cisco networking and network defense
