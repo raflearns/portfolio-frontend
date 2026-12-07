@@ -82,6 +82,7 @@ export default function App() {
   const [viewing, setViewing] = useState(null);
   const close = useCallback(() => setViewing(null), []);
   const verified = skills.filter((s) => s.state === 'verified').length;
+  const emailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(person.email)}`;
 
   return (
     <div className="min-h-screen">
@@ -178,7 +179,7 @@ export default function App() {
                 <Btn href={person.resume} target="_blank" rel="noreferrer">
                   <FileDown size={19} aria-hidden="true" /> View my resume
                 </Btn>
-                <Btn href={`mailto:${person.email}`} tone="line">
+                <Btn href={emailHref} tone="line" target="_blank" rel="noreferrer">
                   <Mail size={19} aria-hidden="true" /> Email me
                 </Btn>
               </div>
@@ -263,52 +264,57 @@ export default function App() {
           night
         >
           <div className="mt-12 space-y-16">
-            {competitions.map((c) => (
-              <article key={c.id} className="grid gap-8 border-t border-[var(--night-rule)] pt-10 md:grid-cols-12">
-                <div className="md:col-span-5">
-                  <button
-                    type="button"
-                    onClick={() => setViewing(c.images[0])}
-                    className="group relative block w-full overflow-hidden"
-                    aria-label={`View image: ${c.images[0].alt}`}
-                  >
-                    <img src={c.images[0].src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
-                    <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center bg-[var(--red)] text-white opacity-90 group-hover:opacity-100">
-                      <Maximize2 size={16} aria-hidden="true" />
-                    </span>
-                  </button>
-                  {c.images.slice(1).map((img) => (
-                    <button
-                      key={img.alt}
-                      type="button"
-                      onClick={() => setViewing(img)}
-                      className="mono mt-3 text-[var(--night-text)] underline decoration-[var(--red)] underline-offset-4 hover:text-white"
-                    >
-                      View participation certificate
-                    </button>
-                  ))}
-                </div>
-                <div className="md:col-span-7">
-                  <p className="name text-[clamp(3.2rem,7vw,6rem)] !text-[#ff6b5e]">{c.placement}</p>
-                  <h3 className="heading mt-5 text-2xl">{c.event}</h3>
-                  <p className="mono mt-2">{c.host}</p>
-                  <p className="mono">
-                    {c.date}. Team {c.team}.
-                  </p>
-                  <p className="mt-5 max-w-[50ch] text-lg">{c.summary}</p>
-                  {c.stats.length > 0 && (
-                    <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-[var(--night-rule)] pt-6">
-                      {c.stats.map((s) => (
-                        <div key={s.label}>
-                          <dd className="name text-[2.6rem] !text-[var(--night-text)]">{s.value}</dd>
-                          <dt className="mt-1.5 text-sm">{s.label}</dt>
-                        </div>
+            {competitions.map((c) => {
+              const hasImages = c.images && c.images.length > 0;
+              return (
+                <article key={c.id} className="grid gap-8 border-t border-[var(--night-rule)] pt-10 md:grid-cols-12">
+                  {hasImages && (
+                    <div className="md:col-span-5">
+                      <button
+                        type="button"
+                        onClick={() => setViewing(c.images[0])}
+                        className="group relative block w-full overflow-hidden"
+                        aria-label={`View image: ${c.images[0].alt}`}
+                      >
+                        <img src={c.images[0].src} alt="" loading="lazy" className="aspect-square w-full object-cover" />
+                        <span className="absolute right-3 bottom-3 grid h-9 w-9 place-items-center bg-[var(--red)] text-white opacity-90 group-hover:opacity-100">
+                          <Maximize2 size={16} aria-hidden="true" />
+                        </span>
+                      </button>
+                      {c.images.slice(1).map((img) => (
+                        <button
+                          key={img.alt}
+                          type="button"
+                          onClick={() => setViewing(img)}
+                          className="mono mt-3 text-[var(--night-text)] underline decoration-[var(--red)] underline-offset-4 hover:text-white"
+                        >
+                          View participation certificate
+                        </button>
                       ))}
-                    </dl>
+                    </div>
                   )}
-                </div>
-              </article>
-            ))}
+                  <div className={hasImages ? 'md:col-span-7' : 'md:col-span-12'}>
+                    <p className="name text-[clamp(3.2rem,7vw,6rem)] !text-[#ff6b5e]">{c.placement}</p>
+                    <h3 className="heading mt-5 text-2xl">{c.event}</h3>
+                    <p className="mono mt-2">{c.host}</p>
+                    <p className="mono">
+                      {c.date}{c.team ? `. Team ${c.team}.` : '.'}
+                    </p>
+                    <p className="mt-5 max-w-[50ch] text-lg">{c.summary}</p>
+                    {c.stats.length > 0 && (
+                      <dl className="mt-8 grid max-w-md grid-cols-3 gap-4 border-t border-[var(--night-rule)] pt-6">
+                        {c.stats.map((s) => (
+                          <div key={s.label}>
+                            <dd className="name text-[2.6rem] !text-[var(--night-text)]">{s.value}</dd>
+                            <dt className="mt-1.5 text-sm">{s.label}</dt>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </Phase>
 
@@ -420,7 +426,7 @@ export default function App() {
                 <Btn href={person.resume} tone="ink" target="_blank" rel="noreferrer">
                   <FileDown size={19} aria-hidden="true" /> Download resume
                 </Btn>
-                <Btn href={`mailto:${person.email}`} tone="white">
+                <Btn href={emailHref} tone="white" target="_blank" rel="noreferrer">
                   <Mail size={19} aria-hidden="true" /> Email me
                 </Btn>
               </div>

@@ -3,6 +3,7 @@
 import infotechImg from '../assets/images/ctf/infotech26-runner-up.webp';
 import packetRankImg from '../assets/images/ctf/packet-capture-rank16.webp';
 import packetCertImg from '../assets/images/ctf/packet-capture-participation.webp';
+import raijinImg from '../assets/images/ctf/raijin-ctf-2026.webp';
 import introCyberImg from '../assets/images/certs/cisco-intro-cybersecurity.webp';
 import packetTracerImg from '../assets/images/certs/cisco-packet-tracer.webp';
 import networkingBasicsImg from '../assets/images/certs/cisco-networking-basics.webp';
@@ -61,6 +62,34 @@ export const competitions = [
       { src: packetRankImg, alt: 'Packet Capture results card: rank 16, 2,229 points, 24 flags solved' },
       { src: packetCertImg, alt: 'Certificate of participation, Packet Capture: Beneath the Network CTF' },
     ],
+  },
+  {
+    id: 'raijin-ctf-2026',
+    placement: 'Top 74',
+    event: 'RAIJIN CTF 2026 (Practice Run)',
+    host: 'Raijin CTF Team',
+    date: 'December 2026',
+    team: 'RF4M',
+    summary: 'Practice run cybersecurity CTF competition, finishing #74th overall.',
+    stats: [
+      { value: '850', label: 'points' },
+      { value: '9', label: 'solves' },
+      { value: '#74th', label: 'rank' },
+    ],
+    images: [
+      { src: raijinImg, alt: 'RAIJIN CTF 2026 Certificate of Participation: Rank #74th, 850 points, 9 solves, Team RF4M' },
+    ],
+  },
+  {
+    id: 'aws-pjlhuillier-hackathon',
+    placement: 'Participant',
+    event: 'AWS × PJ Lhuillier Hackathon',
+    host: 'AWS × PJ Lhuillier',
+    date: '2026',
+    team: '',
+    summary: 'Competed in the AWS × PJ Lhuillier Hackathon.',
+    stats: [],
+    images: [],
   },
 ];
 
