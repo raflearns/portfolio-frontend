@@ -11,12 +11,14 @@
   --sheet: #f6f7f9;
   --ink: #121418;
   --graphite: #474d57;
+  --dim: #6b7280;
   --rule: #c5cbd4;
   --red: #d3261c;
   --red-deep: #a81c14;
   --night-text: #e8ebef;
   --night-muted: #9aa3b0;
   --night-rule: #2a2f37;
+  --night-red: #ff6b5e;
 
   --font-sans: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -31,7 +33,9 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(18, 20, 24, 0.1) 1px, transparent 1px);
+  background-size: 26px 26px;
   color: var(--graphite);
   font-family: var(--font-sans);
   font-variation-settings: 'opsz' 14;
@@ -96,7 +100,7 @@ body {
   color: var(--night-text);
 }
 
-/* Redaction bars over the name; they wipe away once on load */
+/* Redaction bars over the name; dark ink bar with red-team laser edge */
 .redact-line {
   position: relative;
   display: block;
@@ -105,7 +109,7 @@ body {
 .redact-bar {
   position: absolute;
   inset: 0.08em -0.04em 0.02em;
-  background: var(--ink);
+  background: linear-gradient(90deg, var(--ink) 0%, var(--ink) 93%, var(--red) 100%);
   transform-origin: right center;
 }
 
@@ -137,17 +141,56 @@ body {
 .redacted-text {
   background: var(--ink);
   color: transparent;
-  user-select: none;
+  padding: 0 0.35rem;
   border-radius: 1px;
+  user-select: none;
 }
 
-.text-link {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-decoration-color: var(--red);
-  text-underline-offset: 3px;
+/* Subtle scanner sweep on portrait hover */
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
 }
-.text-link:hover {
-  color: var(--red);
+
+.crop-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.crop-scan::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  box-shadow: 0 0 8px var(--red);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.group:hover .crop-scan::after {
+  animation: scanSweep 1.3s ease-in-out infinite;
+}
+
+/* Subtle editorial red-team offset shadow on hero name hover */
+.cyber-name {
+  transition: text-shadow 0.25s ease;
+}
+
+.cyber-name:hover {
+  text-shadow: 3px 3px 0 rgba(211, 38, 28, 0.22);
 }

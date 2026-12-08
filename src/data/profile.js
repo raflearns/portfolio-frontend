@@ -4,14 +4,15 @@ import infotechImg from '../assets/images/ctf/infotech26-runner-up.webp';
 import packetRankImg from '../assets/images/ctf/packet-capture-rank16.webp';
 import packetCertImg from '../assets/images/ctf/packet-capture-participation.webp';
 import raijinImg from '../assets/images/ctf/raijin-ctf-2026.webp';
+import awsHackathonImg from '../assets/images/ctf/aws-pjlhuillier-hackathon.webp';
 import introCyberImg from '../assets/images/certs/cisco-intro-cybersecurity.webp';
 import packetTracerImg from '../assets/images/certs/cisco-packet-tracer.webp';
 import networkingBasicsImg from '../assets/images/certs/cisco-networking-basics.webp';
 import networkDefenseImg from '../assets/images/certs/cisco-network-defense.webp';
 import cyberConvergenceImg from '../assets/images/certs/cyberconvergence-2026.webp';
 import preprImg from '../assets/images/projects/prepr.webp';
-import laundrifyImg from '../assets/images/projects/laundrify.png';
-import strandmatchImg from '../assets/images/projects/strandmatch.png';
+import laundrifyImg from '../assets/images/projects/laundrify.webp';
+import strandmatchImg from '../assets/images/projects/strandmatch.webp';
 
 export const person = {
   name: 'Rafael Jr. Canalda',
@@ -26,6 +27,20 @@ export const person = {
   // Lives in public/. Regenerate it from resume/resume.html (see README).
   resume: '/Rafael-Canalda-Resume.pdf',
 };
+
+export const heroTaglines = [
+  'Aspiring penetration tester and cybersecurity engineer.',
+  'Cybersecurity & Network Defense.',
+  'CTF Competitor @ Team Sudo RFAM.',
+  'Building Practical Security Solutions.',
+];
+
+export const fieldProfile = [
+  { label: 'Focus Track', value: 'Penetration Testing & Network Defense' },
+  { label: 'Program', value: 'BSIT – InfoNet Security, UMak' },
+  { label: 'CTF Squad', value: 'Team Sudo RFAM (handle: r4f)' },
+  { label: 'Foundation', value: 'Data Analytics & Electronics Repair' },
+];
 
 export const about = [
   'I’m an Information Technology student at the University of Makati, majoring in Information Network Security. My goal is to work as a penetration tester and, longer term, a cybersecurity engineer.',
@@ -89,7 +104,13 @@ export const competitions = [
     team: '',
     summary: 'First hackathon — qualified and competed in the AWS × PJ Lhuillier Hackathon.',
     stats: [],
-    images: [],
+    images: [
+      {
+        src: awsHackathonImg,
+        alt: 'Team photo at AWS office for the AWS × PJ Lhuillier Hackathon',
+        objectPosition: '50% 28%',
+      },
+    ],
   },
 ];
 
@@ -179,7 +200,7 @@ export const skills = [
   { skill: 'IPv4 / IPv6 addressing and routing', state: 'verified', source: 'Cisco Networking Basics' },
   { skill: 'Connectivity troubleshooting', state: 'verified', source: 'Cisco Networking Basics' },
   { skill: 'Network simulation (Packet Tracer)', state: 'verified', source: 'Cisco Intro to Packet Tracer' },
-  { skill: 'CTF problem solving under time pressure', state: 'applied', source: 'INFOTECH ’26, Packet Capture CTF' },
+  { skill: 'CTF problem solving under time pressure', state: 'applied', source: 'INFOTECH ’26, Packet Capture, RAIJIN CTF' },
   { skill: 'Java (OOP) and MySQL', state: 'applied', source: 'Laundrify POS' },
   { skill: 'Python and data analysis', state: 'applied', source: 'StrandMatch, STEM-DA strand' },
   { skill: 'Offline-first web apps (React, TypeScript)', state: 'applied', source: 'PrepR' },

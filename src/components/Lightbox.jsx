@@ -24,7 +24,7 @@ export default function Lightbox({ item, onClose }) {
     <AnimatePresence>
       {item && (
         <motion.div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(18,20,24,0.9)] p-4 sm:p-10"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[rgba(18,20,24,0.92)] p-4 backdrop-blur-sm sm:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -50,7 +50,7 @@ export default function Lightbox({ item, onClose }) {
             <button
               ref={closeRef}
               onClick={onClose}
-              className="absolute -top-3 -right-3 grid h-10 w-10 place-items-center bg-[var(--red)] text-white hover:bg-[var(--red-deep)]"
+              className="absolute -top-3 -right-3 grid h-10 w-10 place-items-center bg-[var(--red)] text-white transition-colors hover:bg-[var(--red-deep)]"
               aria-label="Close"
             >
               <X size={20} />
