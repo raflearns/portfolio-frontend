@@ -27,13 +27,11 @@ const heroTaglines = [
 ];
 
 function TypingTagline({ phrases }) {
-  const reduce = useReducedMotion();
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charCount, setCharCount] = useState(phrases[0].length);
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (reduce) return;
     const current = phrases[phraseIndex];
 
     if (!deleting && charCount === current.length) {
@@ -54,15 +52,7 @@ function TypingTagline({ phrases }) {
       setCharCount((c) => c + (deleting ? -1 : 1));
     }, speed);
     return () => clearTimeout(timer);
-  }, [charCount, deleting, phraseIndex, phrases, reduce]);
-
-  if (reduce) {
-    return (
-      <p className="heading max-w-[24ch] text-[clamp(1.5rem,2.6vw,2.1rem)] leading-[1.15]">
-        {phrases[0]}
-      </p>
-    );
-  }
+  }, [charCount, deleting, phraseIndex, phrases]);
 
   const displayed = phrases[phraseIndex].slice(0, charCount);
 
